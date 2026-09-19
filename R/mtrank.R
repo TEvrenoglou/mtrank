@@ -102,7 +102,7 @@ mtrank <- function(x, level = x$level, ...) {
   #
   # Fit the model 
   #
-  fit <- PlackettLuce(x$preferences,method = "BFGS",...)
+  fit <- PlackettLuce(x$preferences, method = "BFGS", ...)
   #
   # All estimates and standard errors
   #
@@ -171,13 +171,21 @@ mtrank <- function(x, level = x$level, ...) {
               #
               small.values = x$small.values,
               #
+              swd = x$smd,
+              swd.below.null = x$swd.below.null,
+              swd.above.null = x$swd.above.null,
+              #
+              sm = x$sm,
+              level = level,
+              #
+              reference.group = x$reference.group,
+              baseline.reference = x$baseline.reference,
+              pooled = x$pooled,
+              #
               call = match.call(),
-              
-              version = packageVersion("mtrank"))
+              version = packageDescription("mtrank")$Version)
   #
   class(res) <- "mtrank"
-  #
-  attr(res,"net.obj") <- attributes(x)$net.obj
   #
   res
 }

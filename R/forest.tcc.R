@@ -32,6 +32,8 @@
 #' @param fill.equi Colour(s) for area between limits of equivalence.
 #' @param fill.swd.below.null Colour of area below lower SWD limit.
 #' @param fill.swd.above.null Colour of area above upper SWD limit.
+#' @param label.left Graph label on left side of null effect.
+#' @param label.right Graph label on right side of null effect.
 #' @param smlab A label for the summary measure (printed at top of
 #'   figure).
 #' @param header.line A logical value indicating whether to print a
@@ -126,6 +128,9 @@ forest.tcc <- function(x,
                        #
                        smlab,
                        header.line = TRUE,
+                       #
+                       label.left, label.right,
+                       #
                        ...) {
   
   #
@@ -155,7 +160,16 @@ forest.tcc <- function(x,
   chkcolor(col.equi, length = 1)
   #
   chklogical(header.line)
-  
+  #
+  des <- x$small.values == "desirable"
+  reflab <- paste0("'", reference.group, "'")
+  othlab <- "Other"
+  #
+  if (missing(label.left))
+    label.left <- paste("Favours", if (des) othlab else reflab)
+  #
+  if (missing(label.right))
+    label.right <- paste("Favours", if (des) reflab else othlab)
   
   swd.below.null <- x$swd.below.null
   swd.above.null <- x$swd.above.null
@@ -167,7 +181,7 @@ forest.tcc <- function(x,
   
   # Get rid of warning "no visible binding for global variable"
   #
-  comparison <- treat1 <- treat2 <- TE <- seTE <- NULL
+  comparison <- treat1 <- treat2 <- TE <- seTE <- lower <- upper <- NULL
   #
   ppdata <- x$ppdata
   #
@@ -182,6 +196,10 @@ forest.tcc <- function(x,
     #
     if (any(wo)) {
       dat.i$TE[wo] <- -dat.i$TE[wo]
+      #
+      tmp.low <- -dat.i$lower[wo]
+      dat.i$lower[wo] <- -dat.i$upper[wo]
+      dat.i$upper[wo] <- tmp.low
       #
       ttreat1 <- dat.i$treat1[wo]
       dat.i$treat1[wo] <- dat.i$treat2[wo]
@@ -207,8 +225,10 @@ forest.tcc <- function(x,
   dat <- dat %>% arrange(comparison, treat1, treat2)
   
   if (length(reference.group) == 1) {
-    m <- suppressWarnings(metagen(TE, seTE, data = dat, sm = x$sm,
+    m <- suppressWarnings(metagen(TE, lower = lower, upper = upper,
+                                  data = dat, sm = x$sm,
                                   studlab = labels, backtransf = backtransf,
+                                  level = x$level,
                                   method.tau = "DL", method.tau.ci = "",
                                   warn = FALSE))
     #
@@ -221,8 +241,10 @@ forest.tcc <- function(x,
                       " Effects Model)")
   }
   else {
-    m <- suppressWarnings(metagen(TE, seTE, data = dat, sm = x$sm,
+    m <- suppressWarnings(metagen(TE, lower = lower, upper = upper,
+                                  data = dat, sm = x$sm,
                                   studlab = labels, backtransf = backtransf,
+                                  level = x$level,
                                   subgroup = dat$comparison,
                                   print.subgroup.name = FALSE,
                                   method.tau = "DL", method.tau.ci = "",
@@ -267,6 +289,9 @@ forest.tcc <- function(x,
          fill.equi = fill.equi,
          cid.below.null = swd.below.null,
          cid.above.null = swd.above.null,
+         #
+         label.left = label.left,
+         label.right = label.right,
          #
          weight.study = "same",
          col.study = dat$color,

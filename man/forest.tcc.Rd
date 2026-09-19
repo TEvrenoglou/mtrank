@@ -22,6 +22,8 @@ according to treatment choice criterion.}
   fill.swd.above.null = "transparent",
   smlab,
   header.line = TRUE,
+  label.left,
+  label.right,
   ...
 )
 }
@@ -71,6 +73,10 @@ figure).}
 
 \item{header.line}{A logical value indicating whether to print a
 header line or a character string ("both", "below", "").}
+
+\item{label.left}{Graph label on left side of null effect.}
+
+\item{label.right}{Graph label on right side of null effect.}
 
 \item{\dots}{Additional arguments (passed on to
 \code{\link[meta]{forest.meta}}).}

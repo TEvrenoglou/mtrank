@@ -13,8 +13,8 @@
   leftlabs = "Treatment",
   rightcols = c("effect", "ci"),
   rightlabs = c(paste0(if (!backtransf) "log-", "Abilities"), NA),
-  label.left = "Favors average treatment",
-  label.right = "Favors treatment",
+  label.left = "Favours average treatment",
+  label.right = "Favours treatment",
   header.line = TRUE,
   ...
 )

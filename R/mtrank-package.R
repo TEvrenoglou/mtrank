@@ -68,7 +68,7 @@
 #' @importFrom dplyr %>% arrange bind_rows filter select mutate if_else
 #'   relocate last_col
 #' @importFrom magrittr %<>%
-#' @importFrom utils packageVersion
+#' @importFrom utils packageDescription
 #' @importFrom graphics legend segments text par
 #' @importFrom stats complete.cases qnorm quantile
 #' @importFrom ggplot2 ggplot aes geom_line geom_point theme_minimal

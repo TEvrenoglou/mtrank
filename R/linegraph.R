@@ -91,13 +91,15 @@ linegraph <- function(x,
                       linewidth = 1.1,
                       point.size = 2,
                       ...) {
-  #
+  
   chkclass(x, "mtrank")
+  #
   chknumeric(swd)
   chknumeric(swd.ref)
+  #
   chknumeric(k, min = 0)
   #
-  type <- setchar(type,val=c("ability","probability"))
+  type <- setchar(type, val = c("ability", "probability"))
   #
   E <- which(is_zero(swd - swd.ref))
   #
@@ -111,7 +113,7 @@ linegraph <- function(x,
   #
   ests <- prob <- vector("list", length(swd))
   #
-  net.obj <- attributes(x)$net.obj
+  net.obj <- x$x$x
   #
   for (i in seq_along(swd)) {
     swd.i <- swd[i]

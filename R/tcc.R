@@ -348,11 +348,14 @@ tcc <- function(x,
               trts = sort(unique(c(pdat$treat1, pdat$treat2))),
               reference.group = x$reference.group,
               baseline.reference = x$baseline.reference,
-              pooled = pooled)
+              pooled = pooled,
+              #
+              x = x,
+              #
+              call = match.call(),
+              version = packageDescription("mtrank")$Version)
   #
   class(res) <- c("tcc", class(res))
-  #
-  attr(res,"net.obj") <- x
   #
   res
 }

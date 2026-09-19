@@ -1,3 +1,31 @@
+## mtrank, version 0.3-0 (2026-mm-dd)
+
+### User-visible changes
+
+* Attribute "net.obj" for `tcc` and `mtrank` objects is now stored in
+  list element "x"
+
+* Graph labels are added on the left and right side of the null effect for
+  forest plots of `tcc` objects
+
+* tcc():
+  - new list elements 'x', 'call' and 'version'
+
+* mtrank():
+  - new list elements 'swd', 'swd.below.null', 'swd.above.null',
+    'sm', 'level', 'reference.group', 'baseline.reference',
+    'pooled'
+
+* forest.tcc():
+  - new list elements 'label.left' and 'label.right'
+
+### Bug fixes
+
+* forest.tcc():
+  - use the confidence intervals calculated by tcc() instead of
+    recalculating them at the default level of 0.95
+
+
 ## mtrank, version 0.2-0 (2025-06-03)
 
 ### Major changes
